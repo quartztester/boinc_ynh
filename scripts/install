@@ -1,0 +1,56 @@
+#!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+#=================================================
+# NEUTRALIZE THE STOCK DAEMON
+#=================================================
+ynh_script_progression "Disabling the stock boinc-client service..."
+
+### The deb ships its own boinc-client.service running as the 'boinc' user --
+### mask it so only the per-app $app service runs
+ynh_systemctl --service="boinc-client" --action="stop" || true
+ynh_systemctl --service="boinc-client" --action="mask" || true
+systemctl daemon-reload
+
+#=================================================
+# APP CONFIGURATION
+#=================================================
+ynh_script_progression "Adding $app's configuration files..."
+
+### GUI RPC password, generated and stored in the data dir so boinccmd can
+### talk to the daemon (see doc/ADMIN.md)
+gui_rpc_password=$(ynh_string_random --length=32)
+ynh_app_setting_set --key=gui_rpc_password --value="$gui_rpc_password"
+echo "$gui_rpc_password" > "$data_dir/gui_rpc_auth.cfg"
+chown "$app:$app" "$data_dir/gui_rpc_auth.cfg"
+chmod 600 "$data_dir/gui_rpc_auth.cfg"
+
+#=================================================
+# SYSTEM CONFIGURATION
+#=================================================
+ynh_script_progression "Adding system configurations related to $app..."
+
+ynh_config_add_systemd
+
+yunohost service add "$app" --description="BOINC distributed computing client" --log="/var/log/$app/$app.log"
+
+ynh_config_add_logrotate
+
+#=================================================
+# START SYSTEMD SERVICE
+#=================================================
+ynh_script_progression "Starting $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="start" --log_path="/var/log/$app/$app.log"
+
+#=================================================
+# END OF SCRIPT
+#=================================================
+
+ynh_script_progression "Installation of $app completed"

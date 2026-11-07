@@ -1,0 +1,25 @@
+[Unit]
+Description=BOINC compute client (__APP__)
+After=network-online.target
+
+[Service]
+Type=simple
+User=__APP__
+Group=__APP__
+WorkingDirectory=__DATA_DIR__
+ExecStart=/usr/bin/boinc --dir __DATA_DIR__ --gui_rpc_port __PORT__
+StandardOutput=append:/var/log/__APP__/__APP__.log
+StandardError=inherit
+
+### The client downloads and runs project "science app" binaries, so the
+### sandbox baseline from example_ynh is deliberately not applied here.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,52 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "boinc"
+name = "BOINC"
+description.en = "Donate computing time to distributed scientific research projects"
+description.fr = "Donne du temps de calcul à des projets de recherche scientifique distribuée"
+
+version = "7.20.5~ynh1"
+
+maintainers = []
+
+[upstream]
+license = "LGPL-3.0-or-later"
+website = "https://boinc.berkeley.edu"
+admindoc = "https://boinc.berkeley.edu/wiki/Main_Page"
+code = "https://github.com/BOINC/boinc"
+cpe = "cpe:2.3:a:boinc:boinc"
+fund = "https://donate.ssl.berkeley.edu/"
+
+[integration]
+yunohost = ">= 12.1.17"
+helpers_version = "2.1"
+architectures = "all"
+multi_instance = true
+
+ldap = "not_relevant"
+sso = "not_relevant"
+
+disk = "100M"
+ram.build = "50M"
+ram.runtime = "50M"
+
+[install]
+    # Headless compute client: no web interface, no install questions.
+    # Attach to projects afterwards, see doc/ADMIN.md.
+
+[resources]
+    # The app is the Debian boinc-client package; version follows the
+    # bookworm release in the manifest `version` key. Bump manually.
+    [resources.system_user]
+
+    [resources.data_dir]
+    # BOINC's client state, project slots and science app work dirs.
+    # Owned by the daemon at runtime, restored/removed by core.
+
+    [resources.ports]
+    main.default = 36600
+
+    [resources.apt]
+    packages = ["boinc-client"]
