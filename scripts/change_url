@@ -12,4 +12,9 @@ ynh_script_progression "Rebuilding the web UI for the new path..."
 
 build_web_ui
 
+# The nginx snippet is script-owned: core removed nothing, so re-add it with
+# the new __PATH__ and refresh ssowat's relevant_uris for the new URL
+ynh_config_add_nginx
+yunohost app ssowatconf >/dev/null
+
 ynh_script_progression "URL change completed for $app"
