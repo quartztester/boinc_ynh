@@ -37,10 +37,22 @@ chmod 600 "$data_dir/gui_rpc_auth.cfg"
 ynh_script_progression "Adding system configurations related to $app..."
 
 ynh_config_add_systemd
+ynh_config_add_systemd --service="$app-api" --template="systemd.api.service"
+
+ynh_config_add_nginx
 
 yunohost service add "$app" --description="BOINC distributed computing client" --log="/var/log/$app/$app.log"
 
 ynh_config_add_logrotate
+
+#=================================================
+# WEB UI (boinc-web-ui + boinc-api)
+#=================================================
+ynh_script_progression "Installing and building the web UI and API..."
+
+build_web_ui
+build_api
+write_api_env
 
 #=================================================
 # GPU ACCESS
@@ -59,6 +71,7 @@ done
 ynh_script_progression "Starting $app's systemd service..."
 
 ynh_systemctl --service="$app" --action="start" --log_path="/var/log/$app/$app.log"
+ynh_systemctl --service="$app-api" --action="start"
 
 #=================================================
 # END OF SCRIPT

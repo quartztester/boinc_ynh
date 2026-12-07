@@ -26,7 +26,16 @@ sudo boinccmd --host localhost:36600 --passwd "<password>" --get_state
 sudo boinccmd --host localhost:36600 --passwd "<password>" --set_run_mode false   # pause
 ```
 
-Logs: `/var/log/boinc/boinc.log` and `$data_dir` (`/home/yunohost.app/boinc`).
+Logs: `/var/log/boinc/boinc.log`, `/var/log/boinc/boinc-api.log` and
+`$data_dir` (`/home/yunohost.app/boinc`).
+
+## Web dashboard
+
+The web dashboard (see `yunohost app info boinc` for its URL) (boinc-web-ui + boinc-api) shows projects,
+tasks, transfers, messages and lets you attach to new projects. It requires a
+YunoHost login (admins by default). The API registers the local daemon at
+startup via `api.env` next to the sources; if you change the GUI-RPC password,
+re-run `yunohost app upgrade boinc` to regenerate it.
 
 ## GPU computing
 

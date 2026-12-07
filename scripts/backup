@@ -21,6 +21,7 @@ ynh_backup "$data_dir"
 #=================================================
 
 ynh_backup "/etc/systemd/system/$app.service"
+ynh_backup "/etc/systemd/system/$app-api.service"
 
 ynh_backup "/etc/logrotate.d/$app"
 

@@ -7,7 +7,7 @@ name = "BOINC"
 description.en = "Donate computing time to distributed scientific research projects"
 description.fr = "Donne du temps de calcul à des projets de recherche scientifique distribuée"
 
-version = "7.20.5~ynh2"
+version = "7.20.5~ynh3"
 
 maintainers = []
 
@@ -26,28 +26,61 @@ architectures = "all"
 multi_instance = true
 
 ldap = "not_relevant"
-sso = "not_relevant"
+sso = true
 
-disk = "100M"
-ram.build = "50M"
-ram.runtime = "50M"
+disk = "300M"
+ram.build = "1G"
+ram.runtime = "100M"
 
 [install]
-    # Headless compute client: no web interface, no install questions.
-    # Attach to projects afterwards, see doc/ADMIN.md.
+    [install.domain]
+    type = "domain"
+
+    [install.path]
+    type = "path"
+    default = "/boinc"
+
+    [install.init_main_permission]
+    help.en = "BOINC runs arbitrary project code on this server; keep it admins-only unless you know better"
+    type = "group"
+    default = "admins"
 
 [resources]
-    # The app is the Debian boinc-client package; version follows the
-    # bookworm release in the manifest `version` key. Bump manually.
+    # The compute daemon is the Debian boinc-client package; version follows
+    # the bookworm release in the `version` key. Bump manually.
+    # The web UI is boinc-web-ui (Vue SPA) + boinc-api (Flask), pinned below.
     [resources.system_user]
+
+    [resources.install_dir]
 
     [resources.data_dir]
     # BOINC's client state, project slots and science app work dirs.
-    # Owned by the daemon at runtime, restored/removed by core.
+
+    [resources.permissions]
+    main.url = "/"
 
     [resources.ports]
     main.default = 36600
+    api.default = 8277
 
     [resources.apt]
     # ICD loader for GPU compute; vendor drivers are deliberately not packaged
-    packages = ["boinc-client", "boinc-client-opencl"]
+    packages = ["boinc-client", "boinc-client-opencl", "python3-venv"]
+
+    [resources.nodejs]
+    version = "18"
+
+    [resources.sources]
+        [resources.sources.api]
+        url = "https://github.com/SplinterHead/boinc-api/archive/f4bb1a56e7ec2fdc2ee600e72ee6faa9d708aaff.tar.gz"
+        sha256 = "d04a50139b176b09a2c0ac81cad3ec952c1065a50bf26a361f6157426abd5a60"
+
+            [resources.sources.api.autoupdate]
+            strategy = "latest_github_commit"
+
+        [resources.sources.ui]
+        url = "https://github.com/SplinterHead/boinc-web-ui/archive/326b060877041505fc303e582eb6cab700521697.tar.gz"
+        sha256 = "6c0d688d570eaaa3126a8e01d8b51c721b429845399a25e9daafe23da4aa24ed"
+
+            [resources.sources.ui.autoupdate]
+            strategy = "latest_github_commit"

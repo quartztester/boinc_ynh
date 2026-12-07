@@ -1,0 +1,11 @@
+--- a/src/boinc_api/blueprints/v1/clients.py
++++ b/src/boinc_api/blueprints/v1/clients.py
+@@ -10,7 +10,7 @@
+ def _create_client(client_params: dict) -> Boinc:
+     rpc = RpcClient(
+         hostname=client_params["hostname"],
+-        port=client_params["port"],
++        port=int(client_params["port"]),
+         password=client_params["password"],
+     )
+     rpc.authenticate()

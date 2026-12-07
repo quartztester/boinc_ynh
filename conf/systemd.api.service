@@ -1,0 +1,24 @@
+[Unit]
+Description=BOINC web API (__APP__)
+After=network-online.target __APP__.service
+Wants=__APP__.service
+
+[Service]
+Type=simple
+User=__APP__
+Group=__APP__
+WorkingDirectory=__INSTALL_DIR__
+EnvironmentFile=__INSTALL_DIR__/api.env
+# Client registry is per-process memory: one worker, threads for polling UI
+ExecStart=__INSTALL_DIR__/venv/bin/gunicorn --workers 1 --threads 8 --timeout 30 --bind 127.0.0.1:__PORT_API__ "api_factory:create_app()"
+Restart=on-failure
+StandardOutput=append:/var/log/__APP__/__APP__-api.log
+StandardError=inherit
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

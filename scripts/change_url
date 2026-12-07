@@ -1,0 +1,15 @@
+#!/bin/bash
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+# The publicPath and VUE_APP_API_URL are baked into the SPA at build time
+ynh_script_progression "Rebuilding the web UI for the new path..."
+
+build_web_ui
+
+ynh_script_progression "URL change completed for $app"

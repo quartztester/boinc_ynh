@@ -12,6 +12,7 @@ source /usr/share/yunohost/helpers
 #=================================================
 ynh_script_progression "Stopping $app's systemd service..."
 
+ynh_systemctl --service="$app-api" --action="stop"
 ynh_systemctl --service="$app" --action="stop"
 
 # Remove the service from the list of services known by YunoHost (added from `yunohost service add`)
@@ -19,6 +20,7 @@ if ynh_hide_warnings yunohost service status "$app" >/dev/null; then
     yunohost service remove "$app"
 fi
 ynh_config_remove_systemd
+ynh_config_remove_systemd --service="$app-api"
 
 ynh_config_remove_logrotate
 
