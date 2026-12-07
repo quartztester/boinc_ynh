@@ -1,0 +1,18 @@
+--- a/src/store/modules/clients.js
++++ b/src/store/modules/clients.js
+@@ -27,11 +27,14 @@
+     setActiveClient({ commit }, clientId) {
+       commit("setActiveClientId", clientId);
+     },
+-    updateClients({ commit }) {
++    updateClients({ commit, state }) {
+       axios
+         .get(`${process.env.VUE_APP_API_URL}/clients/getall`)
+         .then((response) => {
+           commit("setClientList", response.data);
++          if (state.activeClientId === "" && response.data.length > 0) {
++            commit("setActiveClientId", response.data[0].id);
++          }
+         });
+     },
+   },

@@ -7,7 +7,7 @@ name = "BOINC"
 description.en = "Donate computing time to distributed scientific research projects"
 description.fr = "Donne du temps de calcul à des projets de recherche scientifique distribuée"
 
-version = "7.20.5~ynh3"
+version = "7.20.5~ynh4"
 
 maintainers = []
 
