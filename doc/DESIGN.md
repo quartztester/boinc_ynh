@@ -46,6 +46,11 @@ Anything not mentioned below is standard YunoHost boilerplate.
 - **Admin-surface:** no config panel; settings `gui_rpc_password`, `port`.
 
 ## Don't break
+- Headless->web upgrade (commit `3ef603d`, never released/tagged) is NOT
+  supported: core provisions the main permission URL before the upgrade script
+  runs, and a pre-web install has no domain/path settings to resolve it with
+  (core only automagic-covers the full-domain case, resources.py ~L704).
+  Hence no `test_upgrade_from` entry for it.
 - `--dest public` → `--dest dist` sed ([scripts/_common.sh L20](../scripts/_common.sh#L20)):
   upstream build erases its own index template, breaking every next upgrade.
 - `${path%/}/v1` ([scripts/_common.sh L24](../scripts/_common.sh#L24)): without
