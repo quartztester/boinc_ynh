@@ -1,7 +1,7 @@
 # Admin documentation
 
-BOINC is a headless daemon: there is no web admin. Manage it with `boinccmd`
-over the GUI-RPC interface on the app's dedicated port.
+BOINC runs as a daemon managed through the web dashboard (below) or with
+`boinccmd` over the GUI-RPC interface on the app's dedicated port.
 
 The GUI-RPC password is stored as an app setting:
 
@@ -33,9 +33,22 @@ Logs: `/var/log/boinc/boinc.log`, `/var/log/boinc/boinc-api.log` and
 
 The web dashboard (see `yunohost app info boinc` for its URL) (boinc-web-ui + boinc-api) shows projects,
 tasks, transfers, messages and lets you attach to new projects. It requires a
-YunoHost login (admins by default). The API registers the local daemon at
-startup via `api.env` next to the sources; if you change the GUI-RPC password,
-re-run `yunohost app upgrade boinc` to regenerate it.
+YunoHost login (admins by default). The local client registers itself at startup
+(via `api.env` next to the sources) and is selected for you — the dashboard
+opens directly on it. If you change the GUI-RPC password, re-run
+`yunohost app upgrade boinc` to regenerate it.
+
+### Choosing what the machine works on
+
+Open the dashboard and go to **Project List** (left menu) — that is where you
+pick which research projects the machine computes for:
+
+1. Create an account on a project's website (list at
+   <https://boinc.berkeley.edu/donors>) and copy its account key.
+2. In **Project List**, click **Add Project**, enter the project URL (e.g.
+   `https://setiathome.berkeley.edu`) and the account key.
+3. Work units ("tasks") for that project then download automatically and appear
+   under **Tasks**; pause/resume per project from the same list.
 
 ## GPU computing
 
