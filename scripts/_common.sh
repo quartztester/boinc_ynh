@@ -20,9 +20,11 @@ build_web_ui() {
     sed -i "s|--dest public|--dest dist|" "$install_dir/ui/package.json"
 
     # VUE_APP_API_URL is baked at build time; nginx proxies <path>/v1 to the API
+    # ${path%/} matters: path="/" would otherwise bake protocol-relative "//v1"
+    local api_url="${path%/}/v1"
     # npm/webpack chatter on stderr is harmless but trips CI's warning checks
-    (cd "$install_dir/ui" && ynh_exec_as_app env "PATH=$nodejs_dir:$PATH" "HOME=/tmp" "VUE_APP_API_URL=$path/v1" npm ci --no-audit --no-fund --cache "$install_dir/.npm-cache" 2>&1)
-    (cd "$install_dir/ui" && ynh_exec_as_app env "PATH=$nodejs_dir:$PATH" "HOME=/tmp" "VUE_APP_API_URL=$path/v1" npm run build 2>&1)
+    (cd "$install_dir/ui" && ynh_exec_as_app env "PATH=$nodejs_dir:$PATH" "HOME=/tmp" "VUE_APP_API_URL=$api_url" npm ci --no-audit --no-fund --cache "$install_dir/.npm-cache" 2>&1)
+    (cd "$install_dir/ui" && ynh_exec_as_app env "PATH=$nodejs_dir:$PATH" "HOME=/tmp" "VUE_APP_API_URL=$api_url" npm run build 2>&1)
     rm -rf "$install_dir/.npm-cache"
     # nginx (www-data) must traverse install_dir to the alias target, but the
     # dir must stay closed to "others": grant traversal via the www-data group
