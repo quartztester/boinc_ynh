@@ -9,11 +9,11 @@ The GUI-RPC password is stored as an app setting:
 sudo yunohost app setting boinc gui_rpc_password
 ```
 
-Attach to a project (replace `<password>` and adjust the port for `boinc__2`
-etc. — check it with `sudo yunohost app setting boinc port`):
+Attach to a project (replace `<password>`; for `boinc__2` etc. use the port from
+`sudo yunohost app setting boinc port` as `localhost:<port>`):
 
 ```bash
-sudo boinccmd --host localhost --port 36600 --passwd "<password>" \
+sudo boinccmd --host localhost:36600 --passwd "<password>" \
      --project_attach https://setiathome.berkeley.edu <project_auth_key>
 ```
 
@@ -22,8 +22,28 @@ Project auth keys come from each project's website after creating an account.
 Useful commands:
 
 ```bash
-sudo boinccmd --host localhost --port 36600 --passwd "<password>" --get_state
-sudo boinccmd --host localhost --port 36600 --passwd "<password>" --set_run_mode false   # pause
+sudo boinccmd --host localhost:36600 --passwd "<password>" --get_state
+sudo boinccmd --host localhost:36600 --passwd "<password>" --set_run_mode false   # pause
 ```
 
 Logs: `/var/log/boinc/boinc.log` and `$data_dir` (`/home/yunohost.app/boinc`).
+
+## GPU computing
+
+The package ships no GPU drivers. The client detects NVIDIA/AMD/Intel GPUs at
+startup through the vendor driver installed on the server (OpenCL ICD and, for
+NVIDIA, NVML/`nvidia-smi`), and the app user is in the `video`/`render` groups
+for `/dev/dri` access. Install the driver yourself, then restart the app:
+
+```bash
+sudo yunohost app restart boinc
+```
+
+Verify detection:
+
+```bash
+sudo boinccmd --host localhost:36600 --passwd "$(sudo yunohost app setting boinc gui_rpc_password)" --get_host_info | grep -i gpu
+```
+
+Each detected GPU is listed by `--get_host_info`; projects then offer GPU tasks
+in their web preferences.

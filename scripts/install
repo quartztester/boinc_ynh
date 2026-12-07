@@ -43,6 +43,17 @@ yunohost service add "$app" --description="BOINC distributed computing client" -
 ynh_config_add_logrotate
 
 #=================================================
+# GPU ACCESS
+#=================================================
+ynh_script_progression "Granting GPU device access to $app..."
+
+### BOINC probes GPUs at runtime via the vendor driver; the app user only
+### needs the render/video groups for /dev/dri nodes (NVIDIA nodes are 0666)
+for group in video render; do
+    ynh_system_group_exists --group="$group" && usermod -aG "$group" "$app"
+done
+
+#=================================================
 # START SYSTEMD SERVICE
 #=================================================
 ynh_script_progression "Starting $app's systemd service..."

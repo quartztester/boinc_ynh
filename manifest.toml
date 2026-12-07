@@ -7,7 +7,7 @@ name = "BOINC"
 description.en = "Donate computing time to distributed scientific research projects"
 description.fr = "Donne du temps de calcul à des projets de recherche scientifique distribuée"
 
-version = "7.20.5~ynh1"
+version = "7.20.5~ynh2"
 
 maintainers = []
 
@@ -49,4 +49,5 @@ ram.runtime = "50M"
     main.default = 36600
 
     [resources.apt]
-    packages = ["boinc-client"]
+    # ICD loader for GPU compute; vendor drivers are deliberately not packaged
+    packages = ["boinc-client", "boinc-client-opencl"]
