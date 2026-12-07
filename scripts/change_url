@@ -18,3 +18,7 @@ ynh_config_add_nginx
 yunohost app ssowatconf >/dev/null
 
 ynh_script_progression "URL change completed for $app"
+
+#=================================================
+# END OF SCRIPT
+#=================================================

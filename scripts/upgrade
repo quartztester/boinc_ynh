@@ -38,7 +38,7 @@ yunohost service add "$app" --description="BOINC distributed computing client" -
 ynh_config_add_logrotate
 
 #=================================================
-# WEB UI (boinc-web-ui + boinc-api)
+# WEB UI AND API
 #=================================================
 ynh_script_progression "Rebuilding the web UI and API..."
 

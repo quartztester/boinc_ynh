@@ -33,7 +33,7 @@ systemctl enable "$app-api.service" --quiet
 yunohost service add "$app" --description="BOINC distributed computing client" --log="/var/log/$app/$app.log"
 
 #=================================================
-# REBUILD WEB UI AND API (install_dir is not backed up)
+# REBUILD WEB UI AND API
 #=================================================
 ynh_script_progression "Rebuilding the web UI and API..."
 
