@@ -15,11 +15,16 @@ build_web_ui() {
     sed -i "s|\"/boinc-ui/\"|\"$pp\"|" "$install_dir/ui/vue.config.js"
     # prod sourcemaps blow up webpack on rebuilds and are useless to admins
     sed -i "s|transpileDependencies: true,|transpileDependencies: true,\n  productionSourceMap: false,|" "$install_dir/ui/vue.config.js"
+    # upstream builds with --dest public, wiping its own public/index.html
+    # template on every build so later upgrades fail; build into dist/ instead
+    sed -i "s|--dest public|--dest dist|" "$install_dir/ui/package.json"
 
     # VUE_APP_API_URL is baked at build time; nginx proxies <path>/v1 to the API
     (cd "$install_dir/ui" && ynh_exec_as_app env "PATH=$nodejs_dir:$PATH" "HOME=/tmp" "VUE_APP_API_URL=$path/v1" npm ci --no-audit --no-fund --cache "$install_dir/.npm-cache")
     (cd "$install_dir/ui" && ynh_exec_as_app env "PATH=$nodejs_dir:$PATH" "HOME=/tmp" "VUE_APP_API_URL=$path/v1" npm run build)
     rm -rf "$install_dir/.npm-cache"
+    # nginx (www-data) must traverse install_dir to the alias target
+    chmod 755 "$install_dir" "$install_dir/ui" "$install_dir/ui/dist"
 }
 
 build_api() {
