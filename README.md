@@ -4,41 +4,25 @@ It shall NOT be edited by hand.
 -->
 
 <h1>
-  <img src="https://raw.githubusercontent.com/YunoHost/apps/main/logos/boinc.png" width="32px" alt="Logo of BOINC">
+  <img src="https://raw.githubusercontent.com/quartztester/boinc_ynh/main/logos/boinc.png" width="32px" alt="Logo of BOINC">
   BOINC, packaged for YunoHost
 </h1>
 
 Donate computing time to distributed scientific research projects
 
 [![🌐 Official app website](https://img.shields.io/badge/Official_app_website-darkgreen?style=for-the-badge)](https://boinc.berkeley.edu)
-[![Version: 7.20.5~ynh1](https://img.shields.io/badge/Version-7.20.5~ynh1-rgb(18,138,11)?style=for-the-badge)](https://ci-apps.yunohost.org/ci/apps/boinc/)
+![Version: 7.20.5~ynh1](https://img.shields.io/badge/Version-7.20.5~ynh1-rgb(18,138,11)?style=for-the-badge)
 
 <div align="center">
 <a href="https://apps.yunohost.org/app/boinc"><img height="100px" src="https://github.com/YunoHost/yunohost-artwork/raw/refs/heads/main/badges/neopossum-badges/badge_more_info_on_the_appstore.svg"/></a>
-<a href="https://github.com/YunoHost-Apps/boinc_ynh/issues"><img height="100px" src="https://github.com/YunoHost/yunohost-artwork/raw/refs/heads/main/badges/neopossum-badges/badge_report_an_issue.svg"/></a>
+<a href="https://github.com/quartztester/boinc_ynh/issues"><img height="100px" src="https://github.com/YunoHost/yunohost-artwork/raw/refs/heads/main/badges/neopossum-badges/badge_report_an_issue.svg"/></a>
 </div>
 
 ## 📦 Developer info
 
-[![Automatic tests level](https://apps.yunohost.org/badge/cilevel/boinc)](https://ci-apps.yunohost.org/ci/apps/boinc/)
-
 🛠️ Upstream BOINC repository: <https://github.com/BOINC/boinc>
 
-Pull request are welcome and should target the [`testing` branch](https://github.com/YunoHost-Apps/boinc_ynh/tree/testing).
-
-The `testing` branch can be tested using:
-```
-# fresh install:
-sudo yunohost app install https://github.com/YunoHost-Apps/boinc_ynh/tree/testing
-
-# upgrade an existing install:
-sudo yunohost app upgrade boinc -u https://github.com/YunoHost-Apps/boinc_ynh/tree/testing
-```
-
-You can also switch to the testing branch to update from testing by default (as same as for APT when you chose to use a testing repos) with this command:
-```bash
-sudo yunohost app setting boinc upgrade_channel -v testing
-```
+Pull request are welcome.
 
 ### 📚 App packaging documentation
 
